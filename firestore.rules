@@ -1,0 +1,21 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Word vocabulary is read-only for any signed-in user. Imports use Admin SDK.
+    match /words/{wordId} {
+      allow read: if request.auth != null;
+      allow write: if false;
+    }
+
+    // Anything under a user's own document tree (profile + progress + dailyPicks…).
+    match /users/{userId}/{document=**} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+
+    match /users/{userId} {
+      allow read, write: if request.auth != null && request.auth.uid == userId;
+    }
+  }
+}

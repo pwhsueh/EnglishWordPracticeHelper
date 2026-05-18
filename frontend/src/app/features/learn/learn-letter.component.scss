@@ -1,0 +1,133 @@
+:host {
+  display: block;
+  padding: 1.25rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+
+  .back {
+    color: #4a5568;
+    text-decoration: none;
+    font-weight: 600;
+    padding: 0.4rem 0.7rem;
+    border-radius: 12px;
+    background: #edf2f7;
+
+    &:hover { background: #e2e8f0; }
+  }
+
+  h1 {
+    flex: 1;
+    margin: 0;
+    font-size: 1.4rem;
+    color: #2d3748;
+  }
+
+  .count {
+    color: #718096;
+    font-size: 0.95rem;
+  }
+}
+
+.loading {
+  text-align: center;
+  font-size: 1.2rem;
+  color: #718096;
+  padding: 2rem;
+}
+
+.word-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.word-card {
+  background: white;
+  border-radius: 18px;
+  padding: 1rem 1.1rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .emoji {
+    font-size: 1.8rem;
+    min-width: 2.5rem;
+    text-align: center;
+  }
+
+  .head {
+    flex: 1;
+
+    h2 {
+      margin: 0;
+      font-size: 1.25rem;
+      color: #2d3748;
+    }
+
+    .pos {
+      display: inline-block;
+      background: #e6f4ea;
+      color: #2d6a4f;
+      padding: 0.1rem 0.55rem;
+      border-radius: 10px;
+      font-size: 0.78rem;
+      margin-right: 0.5rem;
+    }
+
+    .phonetic {
+      color: #718096;
+      font-size: 0.9rem;
+    }
+  }
+
+  .speak {
+    background: #fef3c7;
+    border: none;
+    border-radius: 14px;
+    width: 2.6rem;
+    height: 2.6rem;
+    font-size: 1.2rem;
+    cursor: pointer;
+    transition: transform 0.12s ease;
+
+    &:hover { transform: scale(1.1); }
+    &:active { transform: scale(0.95); }
+  }
+
+  .meaning {
+    margin: 0.5rem 0 0;
+    color: #4a5568;
+    font-size: 1.05rem;
+  }
+
+  .example {
+    margin-top: 0.7rem;
+    padding: 0.65rem 0.85rem;
+    background: #f7fafc;
+    border-radius: 12px;
+    border-left: 3px solid #a78bfa;
+
+    p {
+      margin: 0;
+      &.en { color: #2d3748; font-style: italic; }
+      &.zh { color: #718096; font-size: 0.9rem; margin-top: 0.2rem; }
+    }
+  }
+}

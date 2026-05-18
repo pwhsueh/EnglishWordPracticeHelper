@@ -1,0 +1,34 @@
+<header class="header">
+  <a routerLink="/learn" class="back">← 返回</a>
+  <h1>{{ letter.toUpperCase() }} 開頭單字</h1>
+  <span class="count">{{ list().length }} 字</span>
+</header>
+
+@if (loading()) {
+  <p class="loading">載入中… 📚</p>
+} @else {
+  <div class="word-list">
+    @for (w of list(); track w.word) {
+      <article class="word-card">
+        <div class="row">
+          <span class="emoji">{{ w.emoji ?? '' }}</span>
+          <div class="head">
+            <h2>{{ w.word }}</h2>
+            <span class="pos">{{ posLabel[w.partOfSpeech] }}</span>
+            <span class="phonetic">{{ w.phonetic }}</span>
+          </div>
+          <button class="speak" (click)="speak(w.word)" aria-label="播放發音">🔊</button>
+        </div>
+
+        <p class="meaning">{{ w.meaningZh }}</p>
+
+        @if (w.exampleEn) {
+          <div class="example">
+            <p class="en">{{ w.exampleEn }}</p>
+            <p class="zh">{{ w.exampleZh }}</p>
+          </div>
+        }
+      </article>
+    }
+  </div>
+}

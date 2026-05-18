@@ -1,0 +1,18 @@
+{
+  "name": "english-word-practice-helper",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Daily English vocabulary practice for kids (under 15)",
+  "type": "module",
+  "scripts": {
+    "extract": "node scripts/extract-pdf.js",
+    "enrich:sample": "node scripts/enrich-words.js --sample 50",
+    "enrich:all": "node scripts/enrich-words.js",
+    "import": "node scripts/import-firestore.js"
+  },
+  "devDependencies": {
+    "@google/generative-ai": "^0.21.0",
+    "firebase-admin": "^12.7.0",
+    "pdf-parse": "^1.1.1"
+  }
+}

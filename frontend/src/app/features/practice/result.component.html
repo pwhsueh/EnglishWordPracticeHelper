@@ -1,0 +1,52 @@
+@if (result(); as r) {
+  <section class="score-card">
+    <span class="emoji">{{ emoji() }}</span>
+    <h1>{{ r.correct }} / {{ r.total }}</h1>
+    <p class="pct">{{ scorePct() }} 分</p>
+    <p class="msg">{{ message() }}</p>
+  </section>
+
+  @if (r.mistakes.length > 0) {
+    <section class="mistakes">
+      <h2>來複習一下答錯的字 📝</h2>
+      @for (m of r.mistakes; track m.word.word) {
+        <article class="mistake-card">
+          <div class="row">
+            <span class="emoji">{{ m.word.emoji ?? '📖' }}</span>
+            <div class="head">
+              <h3>{{ m.word.word }}</h3>
+              <span class="phonetic">{{ m.word.phonetic }}</span>
+            </div>
+          </div>
+          <p class="meaning">{{ m.word.meaningZh }}</p>
+          @if (m.word.exampleEn) {
+            <p class="example">{{ m.word.exampleEn }}</p>
+          }
+        </article>
+      }
+    </section>
+  }
+
+  <div class="actions">
+    @let isSpecial = letter === 'review' || letter === 'daily' || letter === 'mistakes';
+    <a [routerLink]="['/practice', mode, letter]" class="btn primary">
+      @if (letter === 'review') {
+        再複習一輪 🔁
+      } @else if (letter === 'daily') {
+        再做一次 🔁
+      } @else if (letter === 'mistakes') {
+        再練錯題 🔁
+      } @else {
+        再來一輪 🔁
+      }
+    </a>
+    @if (!isSpecial) {
+      <a [routerLink]="['/practice', mode]" class="btn">換字母</a>
+    }
+    @if (letter === 'mistakes') {
+      <a routerLink="/mistakes" class="btn">看錯題庫</a>
+    }
+    <a routerLink="/practice" class="btn">回練習首頁</a>
+    <a routerLink="/" class="btn">回首頁</a>
+  </div>
+}

@@ -1,0 +1,112 @@
+@if (loading()) {
+  <div class="loading">載入中… 🌀</div>
+} @else if (error(); as e) {
+  <div class="error">
+    <p>{{ e }}</p>
+    <a routerLink="/practice" class="btn">回練習首頁</a>
+  </div>
+} @else if (current(); as q) {
+  <header class="header">
+    @if (isReviewMode()) {
+      <a routerLink="/practice" class="back">← 返回</a>
+      <span class="mode-tag">🔥 今日複習</span>
+    } @else if (isDailyMode()) {
+      <a routerLink="/practice" class="back">← 返回</a>
+      <span class="mode-tag daily">✨ 今日新字</span>
+    } @else if (isMistakesMode()) {
+      <a routerLink="/mistakes" class="back">← 返回</a>
+      <span class="mode-tag mistakes">📕 錯題練習</span>
+    } @else {
+      <a [routerLink]="['/practice', mode]" class="back">← 換字母</a>
+    }
+    <span class="badge">{{ index() + 1 }} / {{ questions().length }}</span>
+  </header>
+
+  <div class="progress-bar">
+    <div class="fill" [style.width.%]="progressPct()"></div>
+  </div>
+
+  <section class="question" [class.answered]="isAnswered()">
+    @if (mode === 'en-zh') {
+      <div class="prompt">
+        @if (q.word.emoji) { <span class="emoji">{{ q.word.emoji }}</span> }
+        <h2 class="word">{{ q.word.word }}</h2>
+        <p class="phonetic">{{ q.word.phonetic }}</p>
+        <button class="speak" (click)="speak(q.word.word)" aria-label="播放發音">🔊</button>
+      </div>
+    } @else if (mode === 'zh-en' || mode === 'spell') {
+      <div class="prompt">
+        @if (q.word.emoji) { <span class="emoji">{{ q.word.emoji }}</span> }
+        <h2 class="meaning">{{ q.word.meaningZh }}</h2>
+        @if (mode === 'spell') {
+          <p class="hint-line">{{ q.word.partOfSpeech }}. · {{ q.correctAnswer.length }} 個字母</p>
+        }
+      </div>
+    } @else {
+      <div class="prompt listen">
+        <button class="big-speak" (click)="speakCurrent()" aria-label="再聽一次">🔊</button>
+        <p class="hint">點按鈕再聽一次</p>
+      </div>
+    }
+  </section>
+
+  @if (mode === 'spell') {
+    <form class="spell-form" (ngSubmit)="submitSpell()">
+      <input
+        #spellInputEl
+        type="text"
+        class="spell-input"
+        autocomplete="off"
+        autocapitalize="none"
+        autocorrect="off"
+        spellcheck="false"
+        [class.correct]="spellWasCorrect()"
+        [class.wrong]="isAnswered() && !spellWasCorrect()"
+        [disabled]="isAnswered()"
+        [ngModel]="spellInput()"
+        (ngModelChange)="spellInput.set($event)"
+        name="spell"
+        placeholder="輸入英文單字…"
+      />
+      @if (!isAnswered()) {
+        <button type="submit" class="submit-btn" [disabled]="!spellInput().trim()">送出</button>
+      }
+    </form>
+  } @else {
+    <div class="options">
+      @for (opt of q.options; track opt) {
+        <button
+          class="option"
+          [class.correct]="isCorrectOption(opt)"
+          [class.wrong]="isWrongPick(opt)"
+          [disabled]="isAnswered()"
+          (click)="pick(opt)">
+          {{ opt }}
+        </button>
+      }
+    </div>
+  }
+
+  @if (isAnswered()) {
+    <div class="feedback">
+      @if (mode === 'spell') {
+        @if (spellWasCorrect()) {
+          <p class="correct-msg">拼對了！🎉</p>
+        } @else {
+          <p class="wrong-msg">
+            正確拼法是 <strong>{{ q.correctAnswer }}</strong>
+          </p>
+        }
+      } @else if (picked() === q.correctAnswer) {
+        <p class="correct-msg">答對了！🎉</p>
+      } @else {
+        <p class="wrong-msg">
+          答錯囉，正確答案是 <strong>{{ q.correctAnswer }}</strong>
+        </p>
+      }
+      <button class="next-btn" (click)="next()">
+        {{ index() === questions().length - 1 ? '看結果 🏁' : '下一題 →' }}
+      </button>
+    </div>
+  }
+}

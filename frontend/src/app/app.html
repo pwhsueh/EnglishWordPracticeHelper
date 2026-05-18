@@ -1,0 +1,24 @@
+<main class="app-main">
+  <router-outlet />
+</main>
+
+@if (showNav()) {
+  <nav class="bottom-nav">
+    <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">
+      <span class="icon">🏠</span>
+      <span class="label">首頁</span>
+    </a>
+    <a routerLink="/learn" routerLinkActive="active">
+      <span class="icon">📖</span>
+      <span class="label">學習</span>
+    </a>
+    <a routerLink="/practice" routerLinkActive="active">
+      <span class="icon">🎯</span>
+      <span class="label">練習</span>
+    </a>
+    <a routerLink="/profile" routerLinkActive="active">
+      <span class="icon">🏆</span>
+      <span class="label">我的</span>
+    </a>
+  </nav>
+}

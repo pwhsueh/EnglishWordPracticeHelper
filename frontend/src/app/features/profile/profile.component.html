@@ -1,0 +1,77 @@
+@if (auth.user(); as u) {
+  <header class="head">
+    <div class="avatar">
+      @if (u.photoURL) {
+        <img [src]="u.photoURL" alt="頭像" />
+      } @else {
+        <span>{{ u.isAnonymous ? '👤' : '🙂' }}</span>
+      }
+    </div>
+    <div class="who">
+      <h1>{{ u.displayName ?? '訪客' }}</h1>
+      <p>{{ u.email ?? '匿名登入' }}</p>
+    </div>
+    <button class="logout" (click)="logout()">登出</button>
+  </header>
+
+  <section class="streak-card">
+    <span class="emoji">🔥</span>
+    <div class="streak-text">
+      <p class="num">{{ profile()?.streak ?? 0 }}</p>
+      <p class="lbl">天連勝</p>
+    </div>
+    <p class="hint">
+      @if ((profile()?.streak ?? 0) === 0) {
+        今天開始衝刺吧！
+      } @else {
+        繼續保持，明天記得再來！
+      }
+    </p>
+  </section>
+
+  <section class="stats-row">
+    <div class="stat">
+      <p class="num">{{ stats().mastered }}</p>
+      <p class="lbl">🎓 已熟練</p>
+    </div>
+    <div class="stat">
+      <p class="num">{{ stats().learning }}</p>
+      <p class="lbl">📖 學習中</p>
+    </div>
+    <div class="stat">
+      <p class="num">{{ stats().totalAnswered }}</p>
+      <p class="lbl">✏️ 答題數</p>
+    </div>
+    <div class="stat">
+      <p class="num">{{ stats().accuracyPct }}<small>%</small></p>
+      <p class="lbl">🎯 準確率</p>
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>📅 最近 7 天</h2>
+    <div class="calendar">
+      @for (d of calendar(); track d.date) {
+        <div class="day" [class.today]="d.isToday" [class.has]="d.sessions > 0">
+          <span class="lbl">{{ d.label }}</span>
+          <span class="dot">
+            @if (d.sessions > 0) { ✓ } @else { · }
+          </span>
+        </div>
+      }
+    </div>
+  </section>
+
+  <section class="block">
+    <h2>🏅 成就徽章</h2>
+    <div class="badges">
+      @for (b of badges(); track b.id) {
+        <div class="badge" [class.locked]="!b.unlocked">
+          <span class="emoji">{{ b.emoji }}</span>
+          <p class="title">{{ b.title }}</p>
+          <p class="hint">{{ b.unlocked ? '已解鎖' : b.hint }}</p>
+        </div>
+      }
+    </div>
+  </section>
+}

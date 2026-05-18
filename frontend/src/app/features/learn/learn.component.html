@@ -1,0 +1,9 @@
+<h1 class="page-title">選一個字母開始學 📚</h1>
+
+<div class="grid">
+  @for (l of letters; track l) {
+    <a [routerLink]="['/learn', l]" class="letter-tile">
+      {{ l }}
+    </a>
+  }
+</div>

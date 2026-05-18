@@ -1,0 +1,70 @@
+<h1 class="page-title">挑一種練習方式 🎯</h1>
+
+<div class="daily-row">
+  @if (dailyCount() === null) {
+    <div class="day-card placeholder">載入中…</div>
+  } @else {
+    <a [routerLink]="['/practice', 'en-zh', 'daily']" class="day-card daily">
+      <span class="emoji">✨</span>
+      <div class="text">
+        <h2>今日新字</h2>
+        <p>每天 {{ dailyCount() }} 個從沒練過的字</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+  }
+
+  @if (reviewCount() === null) {
+    <div class="day-card placeholder">載入中…</div>
+  } @else if (reviewCount()! > 0) {
+    <a [routerLink]="['/practice', 'en-zh', 'review']" class="day-card review">
+      <span class="emoji">🔥</span>
+      <div class="text">
+        <h2>今日複習</h2>
+        <p>挑出該複習的 {{ reviewCount() }} 個字</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+  } @else {
+    <div class="day-card empty">
+      <span class="emoji">🌱</span>
+      <div class="text">
+        <h2>還沒有東西可以複習</h2>
+        <p>先做幾題練習就會有囉</p>
+      </div>
+    </div>
+  }
+
+  @if (mistakesCount() === null) {
+    <div class="day-card placeholder">載入中…</div>
+  } @else if (mistakesCount()! > 0) {
+    <a routerLink="/mistakes" class="day-card mistakes">
+      <span class="emoji">📕</span>
+      <div class="text">
+        <h2>錯題庫</h2>
+        <p>{{ mistakesCount() }} 個曾經答錯的字</p>
+      </div>
+      <span class="arrow">→</span>
+    </a>
+  } @else {
+    <a routerLink="/mistakes" class="day-card empty-mistakes">
+      <span class="emoji">🎯</span>
+      <div class="text">
+        <h2>錯題庫</h2>
+        <p>還沒答錯過任何字！</p>
+      </div>
+    </a>
+  }
+</div>
+
+<div class="divider"><span>選一種練習模式</span></div>
+
+<div class="modes">
+  @for (m of modes; track m.id) {
+    <a [routerLink]="['/practice', m.id]" class="mode-card mode-{{ m.id }}">
+      <span class="emoji">{{ m.emoji }}</span>
+      <h2>{{ m.title }}</h2>
+      <p>{{ m.hint }}</p>
+    </a>
+  }
+</div>

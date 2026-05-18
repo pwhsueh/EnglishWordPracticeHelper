@@ -1,0 +1,23 @@
+<div class="login-page">
+  <div class="card">
+    <div class="hero">
+      <span class="emoji">📚✨</span>
+      <h1>English Word Helper</h1>
+      <p class="subtitle">每天背幾個單字，慢慢變強！</p>
+    </div>
+
+    <button class="btn btn-google" (click)="google()" [disabled]="busy()">
+      <span class="icon">G</span>
+      用 Google 登入
+    </button>
+
+    <button class="btn btn-guest" (click)="guest()" [disabled]="busy()">
+      <span class="icon">👋</span>
+      訪客先試試看
+    </button>
+
+    @if (error(); as e) {
+      <p class="error">{{ e }}</p>
+    }
+  </div>
+</div>

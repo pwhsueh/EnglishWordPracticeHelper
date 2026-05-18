@@ -1,0 +1,84 @@
+:host {
+  display: block;
+  padding: 1.25rem;
+  max-width: 720px;
+  margin: 0 auto;
+}
+
+.hero-card {
+  background: linear-gradient(135deg, #ffe1f0, #fff4d6);
+  border-radius: 24px;
+  padding: 1.75rem 1.5rem;
+  text-align: center;
+  margin-bottom: 1.25rem;
+  box-shadow: 0 10px 30px rgba(255, 200, 220, 0.4);
+
+  h1 {
+    margin: 0 0 0.25rem;
+    font-size: 1.6rem;
+    color: #2d3748;
+  }
+
+  p {
+    margin: 0;
+    color: #718096;
+  }
+
+  .big-emoji {
+    font-size: 3rem;
+    display: block;
+    margin-top: 0.5rem;
+  }
+}
+
+.actions {
+  display: grid;
+  gap: 1rem;
+}
+
+.action-card {
+  display: block;
+  padding: 1.25rem 1.5rem;
+  border-radius: 20px;
+  text-decoration: none;
+  color: inherit;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+
+  &:hover {
+    transform: translateY(-3px);
+  }
+
+  .emoji {
+    font-size: 2.5rem;
+    display: block;
+    margin-bottom: 0.5rem;
+  }
+
+  h2 {
+    margin: 0 0 0.25rem;
+    font-size: 1.3rem;
+  }
+
+  p {
+    margin: 0;
+    color: #4a5568;
+    font-size: 0.95rem;
+  }
+}
+
+.action-card.learn {
+  background: linear-gradient(135deg, #c3e0ff, #d4f1f4);
+  box-shadow: 0 10px 25px rgba(195, 224, 255, 0.5);
+}
+
+.action-card.practice {
+  background: linear-gradient(135deg, #ffd6e7, #ffe6cc);
+  box-shadow: 0 10px 25px rgba(255, 214, 231, 0.5);
+}
+
+.action-card.profile {
+  background: linear-gradient(135deg, #d6f5d6, #fff4cc);
+  box-shadow: 0 10px 25px rgba(214, 245, 214, 0.5);
+}

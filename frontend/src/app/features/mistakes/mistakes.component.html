@@ -1,0 +1,53 @@
+<header class="header">
+  <a routerLink="/practice" class="back">← 返回</a>
+  <h1>📕 錯題庫</h1>
+  <span class="count">{{ total() }} 字</span>
+</header>
+
+@if (loading()) {
+  <p class="loading">載入中… 📚</p>
+} @else if (total() === 0) {
+  <div class="empty">
+    <span class="emoji">🎉</span>
+    <h2>還沒答錯過任何字！</h2>
+    <p>多做幾題練習，這裡會幫你蒐集起來方便複習。</p>
+    <a routerLink="/practice" class="btn primary">開始練習</a>
+  </div>
+} @else {
+  <a [routerLink]="['/practice', 'en-zh', 'mistakes']" class="practice-cta">
+    <span class="emoji">⚡</span>
+    <div class="text">
+      <h2>立刻練習這 {{ total() }} 個字</h2>
+      <p>從錯題庫抽 10 題複習</p>
+    </div>
+    <span class="arrow">→</span>
+  </a>
+
+  <div class="word-list">
+    @for (r of rows(); track r.word.word) {
+      <article class="word-card">
+        <div class="row">
+          <span class="emoji">{{ r.word.emoji ?? '📖' }}</span>
+          <div class="head">
+            <h3>{{ r.word.word }}</h3>
+            <span class="pos">{{ posLabel[r.word.partOfSpeech] }}</span>
+            <span class="phonetic">{{ r.word.phonetic }}</span>
+          </div>
+          <button class="speak" (click)="speak(r.word.word)" aria-label="播放發音">🔊</button>
+        </div>
+        <p class="meaning">{{ r.word.meaningZh }}</p>
+        @if (r.word.exampleEn) {
+          <div class="example">
+            <p class="en">{{ r.word.exampleEn }}</p>
+            <p class="zh">{{ r.word.exampleZh }}</p>
+          </div>
+        }
+        <div class="stats">
+          <span class="stat wrong">❌ {{ r.wrongCount }}</span>
+          <span class="stat correct">✅ {{ r.correctCount }}</span>
+          <span class="stat acc">準確率 {{ accuracy(r) }}%</span>
+        </div>
+      </article>
+    }
+  </div>
+}

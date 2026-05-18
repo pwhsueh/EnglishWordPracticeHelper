@@ -1,0 +1,64 @@
+node_modules/
+
+# Secrets & credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+*secret*
+*-key.json
+*-credentials.json
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Firebase
+.firebase/
+firebase-debug.log
+firebase-debug.*.log
+firestore-debug.log
+ui-debug.log
+service-account.json
+service-account-*.json
+serviceAccountKey.json
+.firebase-config.json
+
+# Angular / build outputs
+/dist
+/frontend/dist
+/.angular
+/frontend/.angular
+/coverage
+/frontend/coverage
+
+# OS
+.DS_Store
+Thumbs.db
+._*
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Claude Code local settings
+.claude/settings.local.json
+
+# Frontend env (Firebase config — copy from environment.example.ts)
+frontend/src/environments/environment.ts
+frontend/src/environments/environment.prod.ts
+
+# Generated data (large; reproducible from PDF)
+data/words-raw.json
+data/words.json
+data/words-sample.json
+data/.enrich-progress.json

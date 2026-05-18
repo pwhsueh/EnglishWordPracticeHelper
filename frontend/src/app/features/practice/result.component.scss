@@ -1,0 +1,118 @@
+:host {
+  display: block;
+  padding: 1.25rem;
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.score-card {
+  background: linear-gradient(135deg, #ffe1f0, #fff4d6);
+  border-radius: 28px;
+  padding: 2rem 1.5rem;
+  text-align: center;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 12px 30px rgba(255, 200, 220, 0.4);
+
+  .emoji {
+    font-size: 4rem;
+    display: block;
+    margin-bottom: 0.5rem;
+    animation: bounce 0.8s ease;
+  }
+
+  h1 {
+    margin: 0;
+    font-size: 3rem;
+    color: #2d3748;
+  }
+
+  .pct {
+    margin: 0.25rem 0 0.75rem;
+    color: #6b46c1;
+    font-size: 1.2rem;
+    font-weight: 700;
+  }
+
+  .msg {
+    margin: 0;
+    color: #4a5568;
+    font-size: 1.05rem;
+  }
+}
+
+.mistakes {
+  margin-bottom: 1.5rem;
+
+  h2 {
+    margin: 0 0 0.85rem;
+    font-size: 1.15rem;
+    color: #2d3748;
+  }
+}
+
+.mistake-card {
+  background: white;
+  border-radius: 16px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 0.7rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-left: 4px solid #fc8181;
+
+  .row {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+
+    .emoji { font-size: 1.6rem; min-width: 2rem; text-align: center; }
+
+    .head {
+      flex: 1;
+
+      h3 { margin: 0; font-size: 1.15rem; color: #2d3748; }
+      .phonetic { color: #718096; font-size: 0.85rem; }
+    }
+  }
+
+  .meaning { margin: 0.4rem 0 0; color: #4a5568; }
+
+  .example {
+    margin: 0.4rem 0 0;
+    color: #718096;
+    font-size: 0.9rem;
+    font-style: italic;
+  }
+}
+
+.actions {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.btn {
+  display: block;
+  padding: 0.85rem 1rem;
+  border-radius: 14px;
+  text-decoration: none;
+  text-align: center;
+  font-weight: 700;
+  font-size: 1.05rem;
+  background: white;
+  color: #4a5568;
+  border: 2px solid #e2e8f0;
+  transition: transform 0.15s ease;
+
+  &:hover { transform: translateY(-1px); }
+
+  &.primary {
+    background: linear-gradient(135deg, #a78bfa, #f472b6);
+    color: white;
+    border-color: transparent;
+    box-shadow: 0 8px 20px rgba(167, 139, 250, 0.4);
+  }
+}
+
+@keyframes bounce {
+  0% { transform: scale(0.5); opacity: 0; }
+  60% { transform: scale(1.15); }
+  100% { transform: scale(1); opacity: 1; }
+}

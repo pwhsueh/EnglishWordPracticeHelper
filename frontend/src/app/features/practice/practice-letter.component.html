@@ -1,0 +1,57 @@
+<header class="header">
+  <a routerLink="/practice" class="back">← 返回</a>
+  <div class="title">
+    <span class="emoji">{{ modeMeta[mode].emoji }}</span>
+    <h1>{{ modeMeta[mode].title }}</h1>
+  </div>
+</header>
+
+<p class="hint">挑一組單字來練習（每場 10 題）</p>
+
+<div class="special-tiles">
+  @if (dailyCount() === null) {
+    <div class="special-tile placeholder">載入中…</div>
+  } @else if (dailyCount()! > 0) {
+    <a [routerLink]="['/practice', mode, 'daily']" class="special-tile daily">
+      <span class="emoji">✨</span>
+      <div class="text">
+        <span class="label">今日新字</span>
+        <span class="sub">{{ dailyCount() }} 字</span>
+      </div>
+    </a>
+  }
+
+  @if (reviewCount() === null) {
+    <div class="special-tile placeholder">載入中…</div>
+  } @else if (reviewCount()! > 0) {
+    <a [routerLink]="['/practice', mode, 'review']" class="special-tile review">
+      <span class="emoji">🔥</span>
+      <div class="text">
+        <span class="label">今日複習</span>
+        <span class="sub">{{ reviewCount() }} 字</span>
+      </div>
+    </a>
+  }
+
+  @if (mistakesCount() === null) {
+    <div class="special-tile placeholder">載入中…</div>
+  } @else if (mistakesCount()! > 0) {
+    <a [routerLink]="['/practice', mode, 'mistakes']" class="special-tile mistakes">
+      <span class="emoji">📕</span>
+      <div class="text">
+        <span class="label">錯題庫</span>
+        <span class="sub">{{ mistakesCount() }} 字</span>
+      </div>
+    </a>
+  }
+</div>
+
+<div class="divider"><span>或選一個字母</span></div>
+
+<div class="grid">
+  @for (l of letters; track l) {
+    <a [routerLink]="['/practice', mode, l]" class="letter-tile">
+      {{ l }}
+    </a>
+  }
+</div>
